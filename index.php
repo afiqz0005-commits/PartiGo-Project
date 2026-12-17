@@ -11,13 +11,14 @@ $activeNav = "home";
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
-      <nav class="nav-menu">
+      <nav class="nav-menu"> 
         <a href="index.php" class="<?= $activeNav === 'home' ? 'active' : '' ?>" data-i18n="nav_home">Home</a>
         <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
         <a href="applications.php" data-i18n="nav_apps">My Applications</a>
