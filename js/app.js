@@ -563,19 +563,19 @@ function initLanguage() {
 
 /* Auth State & Role Navigation */
 function initNavbarAuth() {
-  const user = getCurrentUser();
+  const user = getCurrentUser(); 
   const navArea = document.getElementById("nav-auth-area");
   const navMenu = document.querySelector(".nav-menu");
   const isAdmin = Boolean(user && user.role === "admin");
 
   if (navMenu) {
-    let adminLink = navMenu.querySelector('a[href="admin.html"]');
+    let adminLink = navMenu.querySelector('a[href="admin.php"]');
     if (isAdmin && !adminLink) {
       adminLink = document.createElement("a");
-      adminLink.href = "admin.html";
+      adminLink.href = "admin.php";
       adminLink.setAttribute("data-i18n", "nav_admin");
       adminLink.textContent = "Admin";
-      if (window.location.pathname.endsWith("admin.html")) {
+      if (window.location.pathname.endsWith("admin.php")) {
         adminLink.classList.add("active");
       }
       navMenu.appendChild(adminLink);
@@ -587,8 +587,8 @@ function initNavbarAuth() {
   }
 
   [
-    '.nav-menu a[href="applications.html"]',
-    '.nav-menu a[href="post-job.html"]',
+    '.nav-menu a[href="applications.php"]',
+    '.nav-menu a[href="post-job.php"]',
     '.nav-menu a[href="#how-it-works"]'
   ].forEach(selector => {
     document.querySelectorAll(selector).forEach(link => {
@@ -596,7 +596,7 @@ function initNavbarAuth() {
     });
   });
 
-  document.querySelectorAll('a[href="post-job.html"]').forEach(el => {
+  document.querySelectorAll('a[href="post-job.php"]').forEach(el => {
     if (!el.closest(".nav-menu")) {
       el.style.display = isAdmin ? "none" : "";
     }
@@ -605,16 +605,16 @@ function initNavbarAuth() {
   if (user && navArea) {
     navArea.innerHTML = `
       <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-      <a href="profile.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 700;" title="Open Profile">
+      <a href="profile.php" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 700;" title="Open Profile">
         ${renderAvatarHtml(user, 34, "0.92rem")}
         <span>${escapeHtml(user.name.split(" ")[0])}</span>
       </a>
       <button type="button" class="btn btn-outline" id="logout-btn">Log Out</button>
     `;
     document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem("partigo_user");
+      localStorage.removeItem("partigo_user"); 
       showToast("Logged out successfully");
-      setTimeout(() => (window.location.href = "index.html"), 700);
+      setTimeout(() => (window.location.href = "index.php"), 700);
     });
   }
 }
@@ -861,7 +861,7 @@ function applyForJob(jobId) {
   const user = getCurrentUser();
   if (!user) {
     showToast("Please log in or register an account to apply!");
-    setTimeout(() => (window.location.href = "login.html"), 1100);
+    setTimeout(() => (window.location.href = "login.php"), 1100);
     return;
   }
 
@@ -1423,7 +1423,7 @@ function renderCreatedJobsApplicants(user, allApps) {
         <div class="board-card" style="text-align: center; padding: 40px;">
           <h3>No active working sessions or applicants</h3>
           <p class="job-desc">Completed and paid gigs are saved in your <strong>Profile History</strong>. Post a new task whenever you need help.</p>
-          <div><a href="post-job.html" class="btn btn-primary">+ Post Another Task</a></div>
+          <div><a href="post-job.php" class="btn btn-primary">+ Post Another Task</a></div>
         </div>
       `;
     } else {
@@ -1636,7 +1636,7 @@ function renderApplicationsPage() {
 
   const user = getCurrentUser();
   if (user && user.role === "admin") {
-    window.location.href = "admin.html";
+    window.location.href = "admin.php";
     return;
   }
 
@@ -1646,7 +1646,7 @@ function renderApplicationsPage() {
       <div class="board-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
         <h3>Please Log In First</h3>
         <p class="job-desc">You need to log in to view and manage your job applications and posted gigs.</p>
-        <div><a href="login.html" class="btn btn-primary">Log In Now</a></div>
+        <div><a href="login.php" class="btn btn-primary">Log In Now</a></div>
       </div>
     `;
     return;
@@ -1676,7 +1676,7 @@ function renderApplicationsPage() {
       <div class="board-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
         <h3>No active applications or working sessions</h3>
         <p class="job-desc">Completed and paid jobs are saved in your <strong>Profile History</strong>. Browse Find Jobs for new gigs.</p>
-        <div><a href="jobs.html" class="btn btn-primary">Find Gigs Now</a></div>
+        <div><a href="jobs.php" class="btn btn-primary">Find Gigs Now</a></div>
       </div>
     `;
   } else {
@@ -2160,7 +2160,7 @@ function renderProfileActivitySummary(user) {
   if (appliedList && user.role !== "employer" && user.role !== "admin") {
     appliedList.innerHTML =
       myAppliedApps.length === 0
-        ? `<div style="font-size: 0.84rem; color: var(--text-muted); background: var(--bg-page); padding: 12px; border-radius: 8px;">No jobs applied yet. <a href="jobs.html" style="color: var(--primary); font-weight: 600;">Browse gigs</a>.</div>`
+        ? `<div style="font-size: 0.84rem; color: var(--text-muted); background: var(--bg-page); padding: 12px; border-radius: 8px;">No jobs applied yet. <a href="jobs.php" style="color: var(--primary); font-weight: 600;">Browse gigs</a>.</div>`
         : myAppliedApps
             .map(app => {
               const stageLabel = app.archivedToHistory
@@ -2230,7 +2230,7 @@ function initPostJobForm() {
   const user = getCurrentUser();
   if (user && user.role === "admin") {
     showToast("Admin accounts cannot post tasks. Redirecting to Admin Console...");
-    setTimeout(() => (window.location.href = "admin.html"), 700);
+    setTimeout(() => (window.location.href = "admin.php"), 700);
     return;
   }
 
@@ -2254,13 +2254,13 @@ function initPostJobForm() {
     const currentUser = getCurrentUser();
     if (!currentUser) {
       showToast("Please log in or register an account before posting a job!");
-      setTimeout(() => (window.location.href = "login.html"), 1100);
+      setTimeout(() => (window.location.href = "login.php"), 1100);
       return;
     }
 
     if (currentUser.role === "admin") {
       showToast("Admin accounts are restricted to the Admin Console.");
-      window.location.href = "admin.html";
+      window.location.href = "admin.php";
       return;
     }
 
@@ -2298,7 +2298,7 @@ function initPostJobForm() {
     saveJobs(jobs);
 
     showToast("Submitted! Waiting for Admin approval before appearing on Find Jobs.");
-    setTimeout(() => (window.location.href = "applications.html"), 1100);
+    setTimeout(() => (window.location.href = "applications.php"), 1100);
   });
 }
 
@@ -2336,7 +2336,7 @@ function initAuthForms() {
 
       showToast("Account created! Please log in with your new account.");
       setTimeout(() => {
-        window.location.href = "login.html";
+        window.location.href = "login.php";
       }, 1000);
     });
   }
@@ -2370,11 +2370,11 @@ function initAuthForms() {
       showToast(`Welcome back, ${matchedUser.name}!`);
       setTimeout(() => {
         if (matchedUser.role === "admin") {
-          window.location.href = "admin.html";
+          window.location.href = "admin.php";
         } else if (matchedUser.role === "employer") {
-          window.location.href = "post-job.html";
+          window.location.href = "post-job.php";
         } else {
-          window.location.href = "jobs.html";
+          window.location.href = "jobs.php";
         }
       }, 900);
     });

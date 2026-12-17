@@ -38,7 +38,7 @@ body {
   padding: 0 20px;
 }
 
-/* Navbar - Putih bersih supaya logo biru menonjol dengan saiz lebih besar */
+/* Navbar */
 .navbar {
   background: var(--bg-white);
   border-bottom: 2px solid #dbeafe;
@@ -163,7 +163,7 @@ body {
   background: #fecaca;
 }
 
-/* Hero Section - Berwarna lembut dengan kontras navy & biru */
+/* Hero Section */
 .hero {
   background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 55%, #e2e8f0 100%);
   border-bottom: 1px solid var(--border);
@@ -258,7 +258,7 @@ body {
   color: #cbd5e1;
 }
 
-/* Stats Strip - Jalur Navy pekat supaya nampak lebih berisi */
+/* Stats Strip */
 .stats-strip {
   background: var(--navy);
   color: #ffffff;
@@ -565,7 +565,7 @@ body {
   color: #ffffff;
 }
 
-/* Auth Split Layout (Login & Register) - Kiri putih bersih untuk logo besar, kanan kelabu-biru */
+/* Auth Split Layout */
 .auth-wrapper {
   min-height: 100vh;
   display: grid;
@@ -1023,264 +1023,6 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 31, 68, 0.65);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 999;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  background: var(--bg-white);
-  border-radius: 18px;
-  max-width: 500px;
-  width: 100%;
-  padding: 28px;
-  box-shadow: 0 20px 44px rgba(10, 31, 68, 0.25);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: var(--navy);
-  color: #ffffff;
-  border-left: 4px solid var(--primary);
-  padding: 14px 20px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 10px 25px rgba(10, 31, 68, 0.25);
-  transform: translateY(120%);
-  opacity: 0;
-  transition: all 0.3s ease;
-  z-index: 1000;
-}
-
-.toast.show {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-/* Form Card for Post a Job */
-.form-page-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--primary);
-  border-radius: 18px;
-  padding: 34px;
-  max-width: 680px;
-  margin: 32px auto 56px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-@media (max-width: 960px) {
-  .hero-grid,
-  .category-grid,
-  .jobs-grid,
-  .stats-grid,
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
-  .nav-menu {
-    display: none;
-  }
-  .cta-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 900px) {
-  .auth-wrapper,
-  .jobs-layout,
-  .board-grid,
-  .form-grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .auth-left {
-    display: none;
-  }
-  .auth-right {
-    padding: 28px 20px;
-  }
-}
-@media (max-width: 900px) {
-  .profile-grid-layout,
-  .profile-lists-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .profile-stats-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-}
-
-/* Modal Pop-Up Styling */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 31, 68, 0.52);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 9999;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-box {
-  background: #ffffff;
-  color: var(--navy, #0a1f44);
-  border-radius: 16px;
-  width: 100%;
-  max-width: 560px;
-  max-height: 88vh;
-  overflow-y: auto;
-  padding: 24px;
-  box-shadow: 0 24px 60px rgba(10, 31, 68, 0.28);
-  border: 1px solid var(--border, #e2e8f0);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.modal-header h2 {
-  margin: 0 0 4px;
-  font-size: 1.35rem;
-  color: var(--navy, #0a1f44);
-}
-
-.modal-close {
-  background: #f1f5f9;
-  border: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  color: var(--navy, #0a1f44);
-  flex-shrink: 0;
-}
-
-.modal-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 8px 14px;
-  background: var(--bg-page, #f8fafc);
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-top: 12px;
-  font-size: 0.86rem;
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border, #e2e8f0);
-}
-
-/* Admin Console Layout & Stat Cards */
-.admin-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.admin-stat-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--primary);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-}
-
-.admin-stat-num {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--navy);
-  line-height: 1.2;
-}
-
-.admin-stat-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.admin-section-block {
-  margin-bottom: 36px;
-}
-
-.admin-pending-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.admin-center-card {
-  text-align: center;
-  padding: 42px;
-}
-
-@media (max-width: 900px) {
-  .admin-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 540px) {
-  .admin-stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Modal Pop-Up Styling */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
   background: rgba(10, 31, 68, 0.56);
   display: none;
   align-items: center;
@@ -1362,7 +1104,93 @@ body {
   border-top: 1px solid var(--border);
 }
 
-/* Admin Monitor Grid & Cards */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy);
+  color: #ffffff;
+  border-left: 4px solid var(--primary);
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(10, 31, 68, 0.25);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10000;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Form Card for Post a Job */
+.form-page-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 18px;
+  padding: 34px;
+  max-width: 680px;
+  margin: 32px auto 56px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Admin Console Layout & Stat Cards */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.admin-stat-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.admin-stat-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.admin-stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.admin-section-block {
+  margin-bottom: 36px;
+}
+
+.admin-pending-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-center-card {
+  text-align: center;
+  padding: 42px;
+}
+
 .admin-all-jobs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -1425,7 +1253,6 @@ body {
   font-size: 0.78rem;
 }
 
-/* Admin Pending Queue & Reason Input */
 .admin-pending-card {
   border-left: 4px solid #d97706;
 }
@@ -1470,7 +1297,6 @@ body {
   margin: 0;
 }
 
-/* Admin User Cards */
 .admin-user-card {
   padding: 16px;
 }
@@ -1506,46 +1332,22 @@ body {
   text-transform: uppercase;
 }
 
-/* Warna berbeza untuk setiap kad statistik Admin */
-.admin-stat-card:nth-child(1) {
-  border-top-color: #d97706;
-}
-.admin-stat-card:nth-child(1) .admin-stat-num {
-  color: #d97706;
-}
-.admin-stat-card:nth-child(1) .admin-stat-label {
-  color: #b45309;
-}
+.admin-stat-card:nth-child(1) { border-top-color: #d97706; }
+.admin-stat-card:nth-child(1) .admin-stat-num { color: #d97706; }
+.admin-stat-card:nth-child(1) .admin-stat-label { color: #b45309; }
 
-.admin-stat-card:nth-child(2) {
-  border-top-color: #16a34a;
-}
-.admin-stat-card:nth-child(2) .admin-stat-num {
-  color: #16a34a;
-}
-.admin-stat-card:nth-child(2) .admin-stat-label {
-  color: #15803d;
-}
+.admin-stat-card:nth-child(2) { border-top-color: #16a34a; }
+.admin-stat-card:nth-child(2) .admin-stat-num { color: #16a34a; }
+.admin-stat-card:nth-child(2) .admin-stat-label { color: #15803d; }
 
-.admin-stat-card:nth-child(3) {
-  border-top-color: #dc2626;
-}
-.admin-stat-card:nth-child(3) .admin-stat-num {
-  color: #dc2626;
-}
-.admin-stat-card:nth-child(3) .admin-stat-label {
-  color: #b91c1c;
-}
+.admin-stat-card:nth-child(3) { border-top-color: #dc2626; }
+.admin-stat-card:nth-child(3) .admin-stat-num { color: #dc2626; }
+.admin-stat-card:nth-child(3) .admin-stat-label { color: #b91c1c; }
 
-.admin-stat-card:nth-child(4) {
-  border-top-color: #1a66ff;
-}
-.admin-stat-card:nth-child(4) .admin-stat-num {
-  color: #1a66ff;
-}
-.admin-stat-card:nth-child(4) .admin-stat-label {
-  color: #0044cc;
-}
+.admin-stat-card:nth-child(4) { border-top-color: #1a66ff; }
+.admin-stat-card:nth-child(4) .admin-stat-num { color: #1a66ff; }
+.admin-stat-card:nth-child(4) .admin-stat-label { color: #0044cc; }
+
 /* Proof Photo & Stripe Payment Styling */
 .proof-preview-box {
   margin-bottom: 14px;
@@ -1610,7 +1412,51 @@ body {
   color: var(--text-muted);
 }
 
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid,
+  .category-grid,
+  .jobs-grid,
+  .stats-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-menu {
+    display: none;
+  }
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-wrapper,
+  .jobs-layout,
+  .board-grid,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .auth-left {
+    display: none;
+  }
+  .auth-right {
+    padding: 28px 20px;
+  }
+  .profile-grid-layout,
+  .profile-lists-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 540px) {
+  .admin-stats-grid,
   .stripe-summary-box {
     grid-template-columns: 1fr;
   }

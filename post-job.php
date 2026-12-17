@@ -1,36 +1,37 @@
+<?php
+$pageTitle = "PartiGo — Post a Job or Micro-Task";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — Post a Job or Micro-Task</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" data-i18n="nav_home">Home</a>
-        <a href="jobs.html" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.html" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.html" class="active" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.html" data-i18n="nav_profile">Profile</a>
+        <a href="index.php" data-i18n="nav_home">Home</a>
+        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
+        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
+        <a href="post-job.php" class="active" data-i18n="nav_post">Post a Task</a>
+        <a href="profile.php" data-i18n="nav_profile">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.html" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
       </div>
     </div>
   </header>
 
-  <!-- Page Header -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">EMPLOYER &amp; PEER POSTING</div>
@@ -39,31 +40,18 @@
     </div>
   </section>
 
-  <!-- Form Section -->
   <main class="container">
     <div class="form-page-card">
       <form id="post-job-form">
         <div class="form-group">
           <label for="job-title">Job / Task Title</label>
-          <input
-            type="text"
-            id="job-title"
-            class="form-control"
-            placeholder="e.g., Barista Helper / Parcel Pickup"
-            required
-          />
+          <input type="text" id="job-title" class="form-control" placeholder="e.g., Barista Helper / Parcel Pickup" required />
         </div>
 
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-org">Company / Your Name</label>
-            <input
-              type="text"
-              id="job-org"
-              class="form-control"
-              placeholder="e.g., Kopi Kampus DT"
-              required
-            />
+            <input type="text" id="job-org" class="form-control" placeholder="e.g., Kopi Kampus DT" required />
           </div>
 
           <div class="form-group">
@@ -100,15 +88,7 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-rate">Pay Rate (RM)</label>
-            <input
-              type="number"
-              id="job-rate"
-              class="form-control"
-              min="5"
-              step="0.5"
-              placeholder="10.00"
-              required
-            />
+            <input type="number" id="job-rate" class="form-control" min="5" step="0.5" placeholder="10.00" required />
           </div>
 
           <div class="form-group">
@@ -124,15 +104,7 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-slots">Number of People Needed (Slots)</label>
-            <input
-              type="number"
-              id="job-slots"
-              class="form-control"
-              min="1"
-              max="50"
-              value="1"
-              required
-            />
+            <input type="number" id="job-slots" class="form-control" min="1" max="50" value="1" required />
             <div class="form-hint">Once slots are full, new applicants are auto-rejected and listing is removed from Find Jobs.</div>
           </div>
 
@@ -159,33 +131,26 @@
 
         <div class="form-group">
           <label for="job-desc">Job Description &amp; Requirements</label>
-          <textarea
-            id="job-desc"
-            class="form-control"
-            rows="4"
-            placeholder="Describe the shift timing, duties, and any simple requirements..."
-            required
-          ></textarea>
+          <textarea id="job-desc" class="form-control" rows="4" placeholder="Describe the shift timing, duties, and any simple requirements..." required></textarea>
         </div>
 
         <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
-          <a href="jobs.html" class="btn btn-outline">Cancel</a>
+          <a href="jobs.php" class="btn btn-outline">Cancel</a>
           <button type="submit" class="btn btn-primary">+ Publish Job Listing</button>
         </div>
       </form>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <strong>PartiGo</strong> &mdash; Student part-time jobs &amp; campus micro-tasks in Durian Tunggal.
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="jobs.html">Find Jobs</a>
-        <a href="applications.html">My Applications</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
       </div>
     </div>
   </footer>

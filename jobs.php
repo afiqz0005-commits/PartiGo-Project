@@ -1,36 +1,37 @@
+<?php
+$pageTitle = "PartiGo — Find Jobs & Micro-Tasks";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — Find Jobs &amp; Micro-Tasks</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" data-i18n="nav_home">Home</a>
-        <a href="jobs.html" class="active" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.html" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.html" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.html" data-i18n="nav_profile">Profile</a>
+        <a href="index.php" data-i18n="nav_home">Home</a>
+        <a href="jobs.php" class="active" data-i18n="nav_jobs">Find Jobs</a>
+        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
+        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
+        <a href="profile.php" data-i18n="nav_profile">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.html" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
       </div>
     </div>
   </header>
 
-  <!-- Page Header -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">DURIAN TUNGGAL &bull; JOB SEARCH BOARD</div>
@@ -39,9 +40,7 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <main class="container jobs-layout">
-    <!-- Left Filters -->
     <aside class="filter-card">
       <div class="filter-header">
         <h2>Filters</h2>
@@ -62,26 +61,11 @@
         <div class="filter-group">
           <label class="group-title">Category</label>
           <div class="check-list" id="filter-categories">
-            <label class="check-item">
-              <input type="checkbox" value="Campus Errands" checked />
-              <span>Campus Errands</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" value="Food Delivery" checked />
-              <span>Food Delivery</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" value="F&B Part-Time" checked />
-              <span>F&amp;B Part-Time</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" value="Event Helper" checked />
-              <span>Event Helper</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" value="Retail Assistant" checked />
-              <span>Retail Assistant</span>
-            </label>
+            <label class="check-item"><input type="checkbox" value="Campus Errands" checked /><span>Campus Errands</span></label>
+            <label class="check-item"><input type="checkbox" value="Food Delivery" checked /><span>Food Delivery</span></label>
+            <label class="check-item"><input type="checkbox" value="F&B Part-Time" checked /><span>F&amp;B Part-Time</span></label>
+            <label class="check-item"><input type="checkbox" value="Event Helper" checked /><span>Event Helper</span></label>
+            <label class="check-item"><input type="checkbox" value="Retail Assistant" checked /><span>Retail Assistant</span></label>
           </div>
         </div>
 
@@ -106,13 +90,10 @@
           </select>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%;">
-          Apply Filters
-        </button>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Apply Filters</button>
       </form>
     </aside>
 
-    <!-- Right Job Listings -->
     <section>
       <div class="listings-top">
         <div class="listings-count">
@@ -121,12 +102,7 @@
         </div>
 
         <div class="listings-controls">
-          <input
-            type="search"
-            id="job-search-input"
-            class="search-input"
-            placeholder="Search jobs or tasks..."
-          />
+          <input type="search" id="job-search-input" class="search-input" placeholder="Search jobs or tasks..." />
           <select id="job-sort-select" class="sort-select" aria-label="Sort by">
             <option value="latest">Sort by: Latest</option>
             <option value="rate-high">Pay Rate: High to Low</option>
@@ -139,21 +115,19 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <strong>PartiGo</strong> &mdash; Student part-time jobs &amp; campus micro-tasks in Durian Tunggal.
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="applications.html">My Applications</a>
-        <a href="post-job.html">Post a Task</a>
+        <a href="index.php">Home</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php">Post a Task</a>
       </div>
     </div>
   </footer>
 
-  <!-- Job Details Modal -->
   <div class="modal-backdrop" id="job-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">

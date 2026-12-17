@@ -1,17 +1,19 @@
+<?php
+$pageTitle = "PartiGo — Log In";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — Log In</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="auth-wrapper">
-    <!-- Left Brand Panel -->
     <aside class="auth-left">
       <div class="auth-left-top">
-        <a href="index.html" class="logo">
+        <a href="index.php" class="logo">
           <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
         </a>
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
@@ -19,10 +21,7 @@
 
       <div class="auth-hero">
         <h1>Connecting Students &amp; Local Businesses in Durian Tunggal</h1>
-        <p>
-          Turn free time into opportunity. Build skills, earn locally, and grow with
-          your community.
-        </p>
+        <p>Turn free time into opportunity. Build skills, earn locally, and grow with your community.</p>
         <div class="auth-community">
           <div class="avatar-group">
             <span class="avatar-dot">AH</span>
@@ -35,18 +34,17 @@
 
       <div class="auth-left-footer">
         An independent community platform for UTeM, Durian Tunggal. Not an official UTeM service.<br />
-        &copy; 2026 PartiGo
+        &copy; <?= date("Y") ?> PartiGo
       </div>
     </aside>
 
-    <!-- Right Form Panel -->
     <main class="auth-right">
       <div class="auth-box">
-        <a href="index.html" class="back-link">&larr; Back to home</a>
+        <a href="index.php" class="back-link">&larr; Back to home</a>
 
         <div class="mode-tabs">
-          <a href="login.html" class="mode-tab active">Log In</a>
-          <a href="register.html" class="mode-tab">Register</a>
+          <a href="login.php" class="mode-tab active">Log In</a>
+          <a href="register.php" class="mode-tab">Register</a>
         </div>
 
         <h2>Welcome back.</h2>
@@ -55,24 +53,12 @@
         <form id="login-form">
           <div class="form-group">
             <label for="login-email">Email</label>
-            <input
-              type="email"
-              id="login-email"
-              class="form-control"
-              placeholder="syamim@student.utem.edu.my"
-              required
-            />
+            <input type="email" id="login-email" class="form-control" placeholder="syamim@student.utem.edu.my" required />
           </div>
 
           <div class="form-group">
             <label for="login-password">Password</label>
-            <input
-              type="password"
-              id="login-password"
-              class="form-control"
-              placeholder="Enter your password"
-              required
-            />
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
           </div>
 
           <div class="form-row-between">
@@ -83,13 +69,11 @@
             <a href="#" id="forgot-password-link" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">
-            &rarr; Log In to PartiGo
-          </button>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">&rarr; Log In to PartiGo</button>
         </form>
 
         <div class="auth-switch-text">
-          New to PartiGo? <a href="register.html">Create an account</a>
+          New to PartiGo? <a href="register.php">Create an account</a>
         </div>
 
         <div class="privacy-box">

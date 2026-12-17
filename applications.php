@@ -1,36 +1,37 @@
+<?php
+$pageTitle = "PartiGo — My Applications";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — My Applications</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" data-i18n="nav_home">Home</a>
-        <a href="jobs.html" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.html" class="active" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.html" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.html" data-i18n="nav_profile">Profile</a>
+        <a href="index.php" data-i18n="nav_home">Home</a>
+        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
+        <a href="applications.php" class="active" data-i18n="nav_apps">My Applications</a>
+        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
+        <a href="profile.php" data-i18n="nav_profile">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.html" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
       </div>
     </div>
   </header>
 
-  <!-- Page Header -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">APPLICATION TRACKER</div>
@@ -39,19 +40,17 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <main class="container section">
     <div class="section-header">
       <div>
         <h2 id="apps-summary-title">Your Submitted Applications</h2>
         <p>Submit completion photo proof when a gig is done, and check your payment status.</p>
       </div>
-      <a href="jobs.html" class="btn btn-primary">+ Browse More Jobs</a>
+      <a href="jobs.php" class="btn btn-primary">+ Browse More Jobs</a>
     </div>
 
     <div class="board-grid" id="applications-grid"></div>
 
-    <!-- Section 2: Applicants On Jobs Created By Me -->
     <div id="created-jobs-section" style="margin-top: 52px; display: none;">
       <div class="section-header">
         <div>
@@ -59,14 +58,13 @@
           <h2 id="created-jobs-title">Applicants on Your Created Jobs</h2>
           <p>Review applicants, inspect completion photos, and pay accepted employees via Stripe.</p>
         </div>
-        <a href="post-job.html" class="btn btn-outline">+ Post Another Task</a>
+        <a href="post-job.php" class="btn btn-outline">+ Post Another Task</a>
       </div>
 
       <div id="created-jobs-applicants-wrap"></div>
     </div>
   </main>
 
-  <!-- Proof of Completion Modal (Camera / Upload Photo) -->
   <div class="modal-backdrop" id="proof-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="proof-modal-title">
       <div class="modal-header">
@@ -80,14 +78,7 @@
       <form id="proof-submit-form">
         <div class="form-group">
           <label for="proof-photo-input">Take Photo or Choose Image Proof (Required)</label>
-          <input
-            type="file"
-            id="proof-photo-input"
-            class="form-control"
-            accept="image/*"
-            capture="environment"
-            required
-          />
+          <input type="file" id="proof-photo-input" class="form-control" accept="image/*" capture="environment" required />
           <div class="form-hint">On mobile, this opens your camera directly or lets you pick a photo from gallery.</div>
         </div>
 
@@ -97,12 +88,7 @@
 
         <div class="form-group">
           <label for="proof-note-input">Completion Notes (Optional)</label>
-          <textarea
-            id="proof-note-input"
-            class="form-control"
-            rows="2"
-            placeholder="e.g., Delivered 6 orders to Satria block lobby and confirmed with customer."
-          ></textarea>
+          <textarea id="proof-note-input" class="form-control" rows="2" placeholder="e.g., Delivered 6 orders to Satria block lobby and confirmed with customer."></textarea>
         </div>
 
         <div class="modal-footer">
@@ -113,7 +99,6 @@
     </div>
   </div>
 
-  <!-- Employer Stripe Payment Modal -->
   <div class="modal-backdrop" id="stripe-pay-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-title">
       <div class="modal-header">
@@ -135,38 +120,18 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label for="stripe-amount-input">Payout Amount (RM)</label>
-            <input
-              type="number"
-              id="stripe-amount-input"
-              class="form-control"
-              min="1"
-              step="0.01"
-              required
-            />
+            <input type="number" id="stripe-amount-input" class="form-control" min="1" step="0.01" required />
           </div>
 
           <div class="form-group">
             <label for="stripe-publishable-key">Stripe Publishable Key (Optional Test)</label>
-            <input
-              type="text"
-              id="stripe-publishable-key"
-              class="form-control"
-              placeholder="pk_test_... (optional)"
-            />
+            <input type="text" id="stripe-publishable-key" class="form-control" placeholder="pk_test_... (optional)" />
           </div>
         </div>
 
         <div class="form-group">
           <label for="stripe-card-last4">Card / Payout Reference (Test / Demo)</label>
-          <input
-            type="text"
-            id="stripe-card-last4"
-            class="form-control"
-            value="4242"
-            maxlength="4"
-            placeholder="Last 4 digits e.g. 4242"
-            required
-          />
+          <input type="text" id="stripe-card-last4" class="form-control" value="4242" maxlength="4" placeholder="Last 4 digits e.g. 4242" required />
           <div class="form-hint">Uses Stripe test checkout simulation locally (or opens Stripe Checkout URL if configured in app.js).</div>
         </div>
 
@@ -178,16 +143,15 @@
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <strong>PartiGo</strong> &mdash; Student part-time jobs &amp; campus micro-tasks in Durian Tunggal.
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="jobs.html">Find Jobs</a>
-        <a href="post-job.html">Post a Task</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="post-job.php">Post a Task</a>
       </div>
     </div>
   </footer>

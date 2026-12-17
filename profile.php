@@ -1,36 +1,37 @@
+<?php
+$pageTitle = "PartiGo — My Profile";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — My Profile</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" data-i18n="nav_home">Home</a>
-        <a href="jobs.html" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.html" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.html" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.html" class="active" data-i18n="nav_profile">Profile</a>
+        <a href="index.php" data-i18n="nav_home">Home</a>
+        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
+        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
+        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
+        <a href="profile.php" class="active" data-i18n="nav_profile">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.html" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
       </div>
     </div>
   </header>
 
-  <!-- Page Header -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">ACCOUNT &amp; ACTIVITY</div>
@@ -39,19 +40,15 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <main class="container section" id="profile-main-container">
-    <!-- Guest Warning (Shown if not logged in) -->
     <div class="board-card" id="profile-guest-box" style="display: none; text-align: center; padding: 44px;">
       <h3>Please Log In First</h3>
       <p class="job-desc">You need to log in to view and edit your profile or check your activity summary.</p>
-      <div><a href="login.html" class="btn btn-primary">Log In Now</a></div>
+      <div><a href="login.php" class="btn btn-primary">Log In Now</a></div>
     </div>
 
-    <!-- Logged-In Profile Layout -->
     <div id="profile-content-wrap" style="display: none;">
       <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;" class="profile-grid-layout">
-        <!-- Left Card: Avatar & Quick Info -->
         <aside class="filter-card" style="text-align: center;">
           <div id="profile-avatar-preview" style="width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: #ffffff; overflow: hidden; border: 3px solid #bfdbfe; box-shadow: 0 8px 20px rgba(10, 31, 68, 0.12);">
             A
@@ -62,20 +59,14 @@
           <span id="profile-role-badge" class="badge-peer">Student Account</span>
 
           <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-            <label for="profile-photo-input" class="btn btn-primary" style="width: 100%; cursor: pointer;">
-              Change Profile Photo
-            </label>
+            <label for="profile-photo-input" class="btn btn-primary" style="width: 100%; cursor: pointer;">Change Profile Photo</label>
             <input type="file" id="profile-photo-input" accept="image/*" style="display: none;" />
-            <button type="button" id="profile-remove-photo-btn" class="btn btn-outline" style="width: 100%; display: none;">
-              Use Initial Avatar
-            </button>
+            <button type="button" id="profile-remove-photo-btn" class="btn btn-outline" style="width: 100%; display: none;">Use Initial Avatar</button>
           </div>
           <p class="form-hint" style="margin-top: 8px;">Supports JPG, PNG, or WebP. Automatically resized for browser storage.</p>
         </aside>
 
-        <!-- Right Column: Edit Form + Activity Summary -->
         <div style="display: flex; flex-direction: column; gap: 24px;">
-          <!-- Edit Profile Card -->
           <section class="board-card" style="border-left: 4px solid var(--primary);">
             <div style="margin-bottom: 16px;">
               <h3 style="font-size: 1.2rem; color: var(--navy);">Personal Information</h3>
@@ -122,14 +113,12 @@
             </form>
           </section>
 
-          <!-- Activity Summary Card -->
           <section class="board-card" style="border-left: 4px solid var(--navy);">
             <div style="margin-bottom: 16px;">
               <h3 style="font-size: 1.2rem; color: var(--navy);">Activity Summary on PartiGo</h3>
               <p style="font-size: 0.86rem; color: var(--text-muted);">Overview of gigs created, applications, completed tasks, and Stripe payouts.</p>
             </div>
 
-            <!-- Stats Counters -->
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px;" class="profile-stats-grid">
               <div style="background: var(--blue-tint); border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; text-align: center;">
                 <div id="sum-created-count" style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">0</div>
@@ -149,7 +138,6 @@
               </div>
             </div>
 
-            <!-- History Lists -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;" class="profile-lists-grid">
               <div>
                 <h4 style="font-size: 0.95rem; color: var(--navy); margin-bottom: 10px;">Gigs You Created</h4>
@@ -167,17 +155,16 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <strong>PartiGo</strong> &mdash; Student part-time jobs &amp; campus micro-tasks in Durian Tunggal.
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="jobs.html">Find Jobs</a>
-        <a href="applications.html">My Applications</a>
-        <a href="post-job.html">Post a Task</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php">Post a Task</a>
       </div>
     </div>
   </footer>

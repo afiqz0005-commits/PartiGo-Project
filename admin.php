@@ -1,31 +1,34 @@
+<?php
+$pageTitle = "PartiGo — Admin Console";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PartiGo — Admin Console</title>
+  <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
       <nav class="nav-menu">
-        <a href="index.html" data-i18n="nav_home">Home</a>
-        <a href="jobs.html" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.html" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.html" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.html" data-i18n="nav_profile">Profile</a>
-        <a href="admin.html" class="active" data-i18n="nav_admin">Admin</a>
+        <a href="index.php" data-i18n="nav_home">Home</a>
+        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
+        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
+        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
+        <a href="profile.php" data-i18n="nav_profile">Profile</a>
+        <a href="admin.php" class="active" data-i18n="nav_admin">Admin</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.html" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
       </div>
     </div>
   </header>
@@ -42,7 +45,7 @@
     <div id="admin-denied-box" class="board-card admin-center-card" style="display: none;">
       <h3>Admin Access Only</h3>
       <p class="job-desc">Please log in with an Admin account to review pending job listings and moderate posts.</p>
-      <div><a href="login.html" class="btn btn-primary">Log In as Admin</a></div>
+      <div><a href="login.php" class="btn btn-primary">Log In as Admin</a></div>
     </div>
 
     <div id="admin-panel-wrap" style="display: none;">
@@ -124,9 +127,9 @@
         <strong>PartiGo</strong> &mdash; Student part-time jobs &amp; campus micro-tasks in Durian Tunggal.
       </div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="jobs.html">Find Jobs</a>
-        <a href="admin.html">Admin</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="admin.php">Admin</a>
       </div>
     </div>
   </footer>
