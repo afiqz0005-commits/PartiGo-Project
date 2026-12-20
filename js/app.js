@@ -1,6 +1,7 @@
 /* Optional external Stripe Checkout URL (leave empty to use local Stripe test simulation) */
 const STRIPE_CHECKOUT_URL = "";
 
+// Default seed job listings for initial localStorage population
 const DEFAULT_JOBS = [
   {
     id: "job-1",
@@ -208,6 +209,7 @@ const DEFAULT_JOBS = [
   }
 ];
 
+// Default administrator account seeded into registered users
 const DEFAULT_ADMIN_USER = {
   name: "System Admin",
   email: "admin@partigo.my",
@@ -220,6 +222,7 @@ const DEFAULT_ADMIN_USER = {
   bio: "PartiGo platform administrator console."
 };
 
+// Color palette for initial-letter avatars
 const AVATAR_COLORS = [
   "#1a66ff",
   "#0f766e",
@@ -232,6 +235,7 @@ const AVATAR_COLORS = [
   "#4f46e5"
 ];
 
+// Bilingual EN / BM dictionary for [data-i18n] elements
 const TRANSLATIONS = {
   en: {
     nav_home: "Home",
@@ -269,6 +273,7 @@ const TRANSLATIONS = {
   }
 };
 
+// Escapes plain text before injecting into HTML strings
 function escapeHtml(text) {
   return String(text || "")
     .replace(/&/g, "&amp;")
@@ -278,6 +283,7 @@ function escapeHtml(text) {
     .replace(/'/g, "&#39;");
 }
 
+// Reads and normalizes job listings from localStorage
 function getJobs() {
   const saved = localStorage.getItem("partigo_jobs");
   if (!saved) {
@@ -293,10 +299,12 @@ function getJobs() {
   }));
 }
 
+// Saves job listings to localStorage
 function saveJobs(jobs) {
   localStorage.setItem("partigo_jobs", JSON.stringify(jobs));
 }
 
+// Reads and normalizes applications from localStorage
 function getApplications() {
   return JSON.parse(localStorage.getItem("partigo_applications") || "[]").map(app => ({
     ...app,
@@ -315,6 +323,7 @@ function getApplications() {
   }));
 }
 
+// Saves applications to localStorage
 function saveApplications(apps) {
   localStorage.setItem("partigo_applications", JSON.stringify(apps));
 }
@@ -325,12 +334,14 @@ function getAcceptedCountForJob(jobId, appsList = null) {
   return apps.filter(a => a.jobId === jobId && a.status === "Accepted").length;
 }
 
+// Checks whether a job has reached its required accepted slots
 function isJobSlotsFull(job, appsList = null) {
   if (!job) return false;
   const needed = Math.max(1, Number(job.slotsNeeded) || 1);
   return getAcceptedCountForJob(job.id, appsList) >= needed;
 }
 
+// Calculates remaining open slots for a job
 function getRemainingSlots(job, appsList = null) {
   const needed = Math.max(1, Number(job.slotsNeeded) || 1);
   const accepted = getAcceptedCountForJob(job.id, appsList);
@@ -377,6 +388,7 @@ function syncCompletedApplicationsToHistory(appsList = null) {
   return nextApps;
 }
 
+// Returns registered users and ensures default admin exists
 function getRegisteredUsers() {
   let users = JSON.parse(localStorage.getItem("partigo_registered_users") || "[]");
   if (!users.some(u => u.email === DEFAULT_ADMIN_USER.email)) {
@@ -386,10 +398,12 @@ function getRegisteredUsers() {
   return users;
 }
 
+// Saves registered users array
 function saveRegisteredUsers(users) {
   localStorage.setItem("partigo_registered_users", JSON.stringify(users));
 }
 
+// Reads current logged-in session and assigns an avatar color if missing
 function getCurrentUser() {
   const user = JSON.parse(localStorage.getItem("partigo_user") || "null");
   if (!user) return null;
@@ -401,12 +415,14 @@ function getCurrentUser() {
   return user;
 }
 
+// Updates both active session and matching registered user record
 function syncUserRecord(updatedUser) {
   localStorage.setItem("partigo_user", JSON.stringify(updatedUser));
   const users = getRegisteredUsers().map(u => (u.email === updatedUser.email ? { ...u, ...updatedUser } : u));
   saveRegisteredUsers(users);
 }
 
+// Shows a temporary toast message
 function showToast(message) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -415,6 +431,7 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
+// Formats YYYY-MM-DD into Malaysia locale display date
 function formatDate(dateStr) {
   if (!dateStr) return "Open";
   const d = new Date(dateStr);
@@ -433,6 +450,7 @@ function formatTime12Hour(time24) {
   return `${hours}:${minutes} ${suffix}`;
 }
 
+// Builds a readable shift time label from start/end inputs
 function buildOperatingTimeLabel(startVal, endVal) {
   const startFormatted = formatTime12Hour(startVal);
   const endFormatted = formatTime12Hour(endVal);
@@ -447,11 +465,13 @@ function getRandomAvatarColor() {
   return AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
 }
 
+// Extracts uppercase initial for fallback avatar
 function getInitialLetter(name) {
   if (!name || !name.trim()) return "U";
   return name.trim().charAt(0).toUpperCase();
 }
 
+// Renders either photo avatar or colored initial badge
 function renderAvatarHtml(user, sizePx = 34, fontSize = "0.9rem") {
   const bg = user.avatarColor || "#1a66ff";
   const initial = getInitialLetter(user.name);
@@ -470,6 +490,7 @@ function getTodayDateString() {
   return `${year}-${month}-${day}`;
 }
 
+// Converts closing date string into end-of-day Date object
 function parseClosingEndOfDay(dateStr) {
   if (!dateStr) return null;
   const parts = dateStr.split("-");
@@ -483,6 +504,7 @@ function parseClosingEndOfDay(dateStr) {
   return new Date(year, month, day, 23, 59, 59, 999);
 }
 
+// Computes day delta between today and closing date
 function getDaysDifferenceFromToday(dateStr) {
   if (!dateStr) return null;
   const parts = dateStr.split("-");
@@ -495,12 +517,14 @@ function getDaysDifferenceFromToday(dateStr) {
   return Math.round((targetMidnight.getTime() - todayMidnight.getTime()) / (1000 * 60 * 60 * 24));
 }
 
+// Validates that closing date is today or in the future
 function isValidClosingDate(dateStr) {
   if (!dateStr || dateStr < getTodayDateString()) return false;
   const deadline = parseClosingEndOfDay(dateStr);
   return Boolean(deadline && !isNaN(deadline) && deadline.getTime() >= Date.now());
 }
 
+// Checks whether a job deadline has passed
 function isJobExpired(job) {
   if (!job || !job.closing) return false;
   const deadline = parseClosingEndOfDay(job.closing);
@@ -508,6 +532,7 @@ function isJobExpired(job) {
   return deadline.getTime() <= Date.now();
 }
 
+// Formats remaining days/hours/minutes until closing
 function formatRemainingTime(dateStr) {
   const deadline = parseClosingEndOfDay(dateStr);
   if (!deadline || isNaN(deadline)) return "Open";
@@ -551,6 +576,7 @@ function isAuthRequiredPage() {
   );
 }
 
+// Redirects unauthorized users to login.php
 function enforceAuthGuard() { 
   const user = getCurrentUser();
   const path = window.location.pathname.toLowerCase();
@@ -560,21 +586,22 @@ function enforceAuthGuard() {
   const isPostPage = path.endsWith("/post-job.php") || path.endsWith("post-job.php");
 
   if (isAdminPage && (!user || user.role !== "admin")) {
-  window.location.replace("login.php");
-  return;
+    window.location.replace("login.php");
+    return;
+  }
+
+  if (isProfilePage && !user) {
+    window.location.replace("login.php");
+    return;
+  }
+
+  if (!user && (isAppsPage || isPostPage)) {
+    window.location.replace("login.php");
+    return;
+  }
 }
 
-if (isProfilePage && !user) {
-  window.location.replace("login.php");
-  return;
-}
-
-if (!user && (isAppsPage || isPostPage)) {
-  window.location.replace("login.php");
-  return;
-}
-}
-
+// Re-renders auth-dependent UI and views
 function refreshAuthStateUI() {
   initNavbarAuth();
   initLanguage();
@@ -598,6 +625,7 @@ function applyLanguage(lang) {
   if (btn) btn.textContent = lang === "en" ? "BM | EN" : "EN | BM";
 }
 
+// Initializes saved language and toggle button listener
 function initLanguage() {
   const currentLang = localStorage.getItem("partigo_lang") || "en";
   applyLanguage(currentLang);
@@ -618,6 +646,7 @@ function initNavbarAuth() {
   const navMenu = document.querySelector(".nav-menu");
   const isAdmin = Boolean(user && user.role === "admin");
 
+  // Inject or toggle Admin nav link based on role
   if (navMenu) {
     let adminLink = navMenu.querySelector('a[href="admin.php"]');
     if (isAdmin && !adminLink) {
@@ -636,6 +665,7 @@ function initNavbarAuth() {
     }
   }
 
+  // Hide student/employer-only links for admins
   [
     '.nav-menu a[href="applications.php"]',
     '.nav-menu a[href="post-job.php"]',
@@ -646,12 +676,14 @@ function initNavbarAuth() {
     });
   });
 
+  // Hide non-nav post-job CTAs for admins
   document.querySelectorAll('a[href="post-job.php"]').forEach(el => {
     if (!el.closest(".nav-menu")) {
       el.style.display = isAdmin ? "none" : "";
     }
   });
 
+  // Render logged-in avatar + logout or guest login/register buttons
   if (navArea) {
     if (user) {
       navArea.innerHTML = `
@@ -683,6 +715,7 @@ let activeModalJob = null;
 let activeModalMode = "job";
 let modalListenersAttached = false;
 
+// Ensures #job-modal and its moderation container exist in the DOM
 function ensureJobModalExists() {
   if (!document.getElementById("job-modal")) {
     const modalWrapper = document.createElement("div");
@@ -728,6 +761,7 @@ function ensureJobModalExists() {
   initModalEvents();
 }
 
+// Closes #job-modal and resets active modal state
 function closeJobModal() {
   const modal = document.getElementById("job-modal");
   if (!modal) return;
@@ -742,6 +776,7 @@ function closeJobModal() {
   }
 }
 
+// Opens job details modal for applicants/guests
 function openJobModal(jobId) {
   const job = getActiveLiveJobs().find(j => j.id === jobId);
   if (!job) {
@@ -821,6 +856,7 @@ function openJobModal(jobId) {
   modal.classList.add("open");
 }
 
+// Opens job moderation modal for admins
 function openAdminJobModal(jobId) {
   const job = getJobs().find(j => j.id === jobId);
   if (!job) return;
@@ -916,6 +952,7 @@ function openAdminJobModal(jobId) {
   modal.classList.add("open");
 }
 
+// Submits a student application after role, slot, expiry, and duplicate checks
 function applyForJob(jobId) {
   const user = getCurrentUser();
   if (!user) {
@@ -984,6 +1021,7 @@ function applyForJob(jobId) {
   renderJobsBoard();
 }
 
+// Attaches modal backdrop, close, delete, approve/reject, and apply events once
 function initModalEvents() {
   const modal = document.getElementById("job-modal");
   if (!modal || modalListenersAttached) return;
@@ -1179,6 +1217,7 @@ function renderJobsBoard() {
     .join("");
 }
 
+// Wires query-string category selection, filter form, search, and sort controls
 function initJobsPageControls() {
   const filterForm = document.getElementById("jobs-filter-form");
   if (!filterForm) return;
@@ -1215,6 +1254,7 @@ let activeProofAppId = null;
 let pendingProofDataUrl = "";
 let proofModalInitialized = false;
 
+// Opens completion proof modal pre-populated with any existing proof
 function openProofModal(appId) {
   const app = getApplications().find(a => a.id === appId);
   if (!app) return;
@@ -1246,12 +1286,14 @@ function openProofModal(appId) {
   modal?.classList.add("open");
 }
 
+// Closes completion proof modal and clears temporary state
 function closeProofModal() {
   document.getElementById("proof-modal")?.classList.remove("open");
   activeProofAppId = null;
   pendingProofDataUrl = "";
 }
 
+// Binds image resizing and submission for worker completion proofs
 function initProofModalEvents() {
   const modal = document.getElementById("proof-modal");
   if (!modal || proofModalInitialized) return;
@@ -1356,6 +1398,7 @@ function markEmployerJobCompleted(appId) {
 let activeStripeAppId = null;
 let stripeModalInitialized = false;
 
+// Opens Stripe payout modal with suggested amount from job rate
 function openStripePayModal(appId) {
   const app = getApplications().find(a => a.id === appId);
   if (!app) return;
@@ -1377,11 +1420,13 @@ function openStripePayModal(appId) {
   modal.classList.add("open");
 }
 
+// Closes Stripe payout modal
 function closeStripePayModal() {
   document.getElementById("stripe-pay-modal")?.classList.remove("open");
   activeStripeAppId = null;
 }
 
+// Binds Stripe payout form submission and records simulated transaction ID
 function initStripePayModalEvents() {
   const modal = document.getElementById("stripe-pay-modal");
   if (!modal || stripeModalInitialized) return;
@@ -1456,6 +1501,7 @@ function renderCreatedJobsApplicants(user, allApps) {
 
   const myJobs = getJobs().filter(job => job.createdByEmail === user.email);
 
+  // Exclude gigs whose accepted applicants are all archived to history
   const activeWorkingJobs = myJobs.filter(job => {
     const jobApps = allApps.filter(app => app.jobId === job.id);
     const activeJobApps = jobApps.filter(app => !app.archivedToHistory);
@@ -1714,6 +1760,7 @@ function renderApplicationsPage() {
   const allApps = syncCompletedApplicationsToHistory(getApplications());
   const submittedSectionHeader = grid.previousElementSibling;
 
+  // Employers only manage applicants on their posted gigs
   if (user.role === "employer") {
     if (submittedSectionHeader) submittedSectionHeader.style.display = "none";
     grid.style.display = "none";
@@ -1825,6 +1872,7 @@ function renderApplicationsPage() {
   renderCreatedJobsApplicants(user, allApps);
 }
 
+// Removes an application record and refreshes the tracker
 function withdrawApplication(appId) {
   const updated = getApplications().filter(a => a.id !== appId);
   saveApplications(updated);
@@ -1861,6 +1909,7 @@ function setJobApprovalStatus(jobId, status, reasonInputId = null) {
   showToast(status === "Approved" ? "Job approved and now live on Find Jobs!" : "Job rejected with Admin note.");
 }
 
+// Deletes a job listing from storage as admin
 function deleteJobByAdmin(jobId) {
   const updatedJobs = getJobs().filter(job => job.id !== jobId);
   saveJobs(updatedJobs);
@@ -1868,6 +1917,7 @@ function deleteJobByAdmin(jobId) {
   showToast("Job listing removed by Admin.");
 }
 
+// Renders admin counters, pending approval queue, all jobs, and registered users
 function renderAdminPage() {
   const deniedBox = document.getElementById("admin-denied-box");
   const panelWrap = document.getElementById("admin-panel-wrap");
@@ -2023,6 +2073,7 @@ function renderProfileAvatarBox(user) {
   }
 }
 
+// Downscales an uploaded image on a canvas to keep localStorage compact
 function resizeImageToDataUrl(file, maxSize, callback) {
   const reader = new FileReader();
   reader.onload = e => {
@@ -2051,6 +2102,7 @@ function resizeImageToDataUrl(file, maxSize, callback) {
   reader.readAsDataURL(file);
 }
 
+// Populates profile fields and binds avatar upload, reset, and save handlers
 function initProfilePage() {
   const guestBox = document.getElementById("profile-guest-box");
   const contentWrap = document.getElementById("profile-content-wrap");
@@ -2143,6 +2195,7 @@ function initProfilePage() {
     latestUser.bio = newBio;
     syncUserRecord(latestUser);
 
+    // Keep applicant and job org names in sync with updated profile
     const updatedApps = getApplications().map(app =>
       app.applicantEmail === latestUser.email
         ? { ...app, applicantName: newName, applicantPhone: newPhone }
@@ -2166,6 +2219,7 @@ function initProfilePage() {
   renderProfileActivitySummary(user);
 }
 
+// Renders profile counters, created/applied lists, and completed job history
 function renderProfileActivitySummary(user) {
   const allJobs = getJobs();
   const allApps = syncCompletedApplicationsToHistory(getApplications());
@@ -2445,6 +2499,7 @@ function initAuthForms() {
   });
 }
 
+// Bootstraps UI state and page-specific controllers on DOM ready
 document.addEventListener("DOMContentLoaded", () => {
   initNavbarAuth();
   initLanguage();

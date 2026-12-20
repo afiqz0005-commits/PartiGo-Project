@@ -1,4 +1,5 @@
 <?php
+// Page metadata and anti-cache headers
 $pageTitle = "PartiGo — Find Work, Earn More, Anytime in Durian Tunggal";
 $activeNav = "home";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
@@ -16,6 +17,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
 </head>
 <body>
 
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
@@ -38,6 +40,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Hero section -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -67,6 +70,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Platform stats strip -->
   <section class="stats-strip">
     <div class="container stats-grid">
       <div class="stat-item">
@@ -93,6 +97,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Category shortcuts -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -133,6 +138,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Featured active gigs (rendered by app.js) -->
   <section class="section" style="padding-top: 0;">
     <div class="container">
       <div class="section-header">
@@ -147,6 +153,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- How it works steps -->
   <section class="section steps-section" id="how-it-works">
     <div class="container">
       <div class="section-header">
@@ -176,6 +183,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Employer call-to-action banner -->
   <section class="cta-banner">
     <div class="container cta-inner">
       <div>
@@ -186,6 +194,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -200,6 +209,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </footer>
 
+  <!-- Job details modal -->
   <div class="modal-backdrop" id="job-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">

@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers
 $pageTitle = "PartiGo — Find Jobs & Micro-Tasks";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -14,6 +15,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
@@ -36,6 +38,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Page banner -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">DURIAN TUNGGAL &bull; JOB SEARCH BOARD</div>
@@ -44,6 +47,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Filter sidebar and listings board -->
   <main class="container jobs-layout">
     <aside class="filter-card">
       <div class="filter-header">
@@ -52,6 +56,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </div>
 
       <form id="jobs-filter-form">
+        <!-- Location filter -->
         <div class="filter-group">
           <label class="group-title" for="filter-location">Location</label>
           <select id="filter-location" class="form-control">
@@ -62,6 +67,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </select>
         </div>
 
+        <!-- Category checkboxes -->
         <div class="filter-group">
           <label class="group-title">Category</label>
           <div class="check-list" id="filter-categories">
@@ -73,6 +79,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Pay rate filter -->
         <div class="filter-group">
           <label class="group-title" for="filter-rate">Pay Rate (RM)</label>
           <select id="filter-rate" class="form-control">
@@ -83,6 +90,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </select>
         </div>
 
+        <!-- Closing window filter -->
         <div class="filter-group">
           <label for="filter-days">Closing / Schedule Window</label>
           <select id="filter-days" class="form-control">
@@ -98,6 +106,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </form>
     </aside>
 
+    <!-- Search, sort, and job cards grid -->
     <section>
       <div class="listings-top">
         <div class="listings-count">
@@ -119,6 +128,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </section>
   </main>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -132,6 +142,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </footer>
 
+  <!-- Job details modal -->
   <div class="modal-backdrop" id="job-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">

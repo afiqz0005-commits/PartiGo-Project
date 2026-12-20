@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers
 $pageTitle = "PartiGo — Log In";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -14,7 +15,9 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Split auth layout -->
   <div class="auth-wrapper">
+    <!-- Left branding panel -->
     <aside class="auth-left">
       <div class="auth-left-top">
         <a href="index.php" class="logo">
@@ -42,10 +45,12 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </div>
     </aside>
 
+    <!-- Right login form panel -->
     <main class="auth-right">
       <div class="auth-box">
         <a href="index.php" class="back-link">&larr; Back to home</a>
 
+        <!-- Login / Register tab switcher -->
         <div class="mode-tabs">
           <a href="login.php" class="mode-tab active">Log In</a>
           <a href="register.php" class="mode-tab">Register</a>

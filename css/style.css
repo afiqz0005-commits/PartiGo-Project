@@ -1,3 +1,4 @@
+/* Design tokens and color variables */
 :root {
   --primary: #1a66ff;
   --primary-dark: #0f4cd1;
@@ -19,6 +20,7 @@
   --blue-tint: #eff6ff;
 }
 
+/* Global reset and typography */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -32,6 +34,7 @@ body {
   line-height: 1.55;
 }
 
+/* Centered page container */
 .container {
   max-width: 1140px;
   margin: 0 auto;
@@ -115,6 +118,7 @@ body {
   color: #ffffff;
 }
 
+/* Reusable button styles */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -379,7 +383,7 @@ body {
   color: var(--text-muted);
 }
 
-/* Job Cards */
+/* Job Cards & Status Badges */
 .jobs-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -756,6 +760,7 @@ body {
   color: var(--primary-dark);
 }
 
+/* Form controls */
 .form-group {
   margin-bottom: 16px;
 }
@@ -1332,6 +1337,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Per-card admin stat color accents */
 .admin-stat-card:nth-child(1) { border-top-color: #d97706; }
 .admin-stat-card:nth-child(1) .admin-stat-num { color: #d97706; }
 .admin-stat-card:nth-child(1) .admin-stat-label { color: #b45309; }
@@ -1412,7 +1418,7 @@ body {
   color: var(--text-muted);
 }
 
-/* Responsive */
+/* Responsive breakpoints */
 @media (max-width: 960px) {
   .hero-grid,
   .category-grid,

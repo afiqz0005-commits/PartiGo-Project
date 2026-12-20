@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers
 $pageTitle = "PartiGo — My Applications";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -14,6 +15,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
@@ -36,6 +38,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Page banner -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">APPLICATION TRACKER</div>
@@ -44,6 +47,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Main applications and employer working-session area -->
   <main class="container section">
     <div class="section-header">
       <div>
@@ -53,8 +57,10 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       <a href="jobs.php" class="btn btn-primary">+ Browse More Jobs</a>
     </div>
 
+    <!-- Student applications grid -->
     <div class="board-grid" id="applications-grid"></div>
 
+    <!-- Employer section for applicants and active work sessions -->
     <div id="created-jobs-section" style="margin-top: 52px; display: none;">
       <div class="section-header">
         <div>
@@ -69,6 +75,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </main>
 
+  <!-- Worker completion photo proof modal -->
   <div class="modal-backdrop" id="proof-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="proof-modal-title">
       <div class="modal-header">
@@ -103,6 +110,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </div>
 
+  <!-- Employer Stripe payout simulation modal -->
   <div class="modal-backdrop" id="stripe-pay-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-title">
       <div class="modal-header">
@@ -147,6 +155,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </div>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>

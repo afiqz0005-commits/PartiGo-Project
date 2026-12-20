@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers
 $pageTitle = "PartiGo — Admin Console";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -14,6 +15,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
@@ -37,6 +39,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Page banner -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">PLATFORM MODERATION</div>
@@ -45,14 +48,18 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Admin console main area -->
   <main class="container section">
+    <!-- Access denied fallback for non-admin sessions -->
     <div id="admin-denied-box" class="board-card admin-center-card" style="display: none;">
       <h3>Admin Access Only</h3>
       <p class="job-desc">Please log in with an Admin account to review pending job listings and moderate posts.</p>
       <div><a href="login.php" class="btn btn-primary">Log In as Admin</a></div>
     </div>
 
+    <!-- Admin moderation panel -->
     <div id="admin-panel-wrap" style="display: none;">
+      <!-- Summary counters -->
       <div class="admin-stats-grid">
         <div class="admin-stat-card">
           <div class="admin-stat-num" id="adm-pending-count">0</div>
@@ -72,6 +79,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         </div>
       </div>
 
+      <!-- Pending approval queue -->
       <section class="admin-section-block">
         <div class="section-header">
           <div>
@@ -82,6 +90,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <div id="admin-pending-list" class="admin-pending-stack"></div>
       </section>
 
+      <!-- All jobs monitor -->
       <section class="admin-section-block">
         <div class="section-header">
           <div>
@@ -92,6 +101,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <div id="admin-all-jobs-list"></div>
       </section>
 
+      <!-- Registered accounts list -->
       <section>
         <div class="section-header">
           <div>
@@ -104,6 +114,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </main>
 
+  <!-- Job details & moderation modal -->
   <div class="modal-backdrop" id="job-modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -125,6 +136,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </div>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>

@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers
 $pageTitle = "PartiGo — My Profile";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -14,6 +15,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
@@ -36,6 +38,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Page banner -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">ACCOUNT &amp; ACTIVITY</div>
@@ -44,15 +47,19 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Main profile container -->
   <main class="container section" id="profile-main-container">
+    <!-- Guest prompt shown when not logged in -->
     <div class="board-card" id="profile-guest-box" style="display: none; text-align: center; padding: 44px;">
       <h3>Please Log In First</h3>
       <p class="job-desc">You need to log in to view and edit your profile or check your activity summary.</p>
       <div><a href="login.php" class="btn btn-primary">Log In Now</a></div>
     </div>
 
+    <!-- Authenticated profile layout -->
     <div id="profile-content-wrap" style="display: none;">
       <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;" class="profile-grid-layout">
+        <!-- Sidebar: avatar preview and photo controls -->
         <aside class="filter-card" style="text-align: center;">
           <div id="profile-avatar-preview" style="width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: #ffffff; overflow: hidden; border: 3px solid #bfdbfe; box-shadow: 0 8px 20px rgba(10, 31, 68, 0.12);">
             A
@@ -70,7 +77,9 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           <p class="form-hint" style="margin-top: 8px;">Supports JPG, PNG, or WebP. Automatically resized for browser storage.</p>
         </aside>
 
+        <!-- Right column: personal info form and activity summary -->
         <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Editable personal information -->
           <section class="board-card" style="border-left: 4px solid var(--primary);">
             <div style="margin-bottom: 16px;">
               <h3 style="font-size: 1.2rem; color: var(--navy);">Personal Information</h3>
@@ -117,6 +126,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
             </form>
           </section>
 
+          <!-- Activity counters and lists (completed history appended by app.js) -->
           <section class="board-card" style="border-left: 4px solid var(--navy);">
             <div style="margin-bottom: 16px;">
               <h3 style="font-size: 1.2rem; color: var(--navy);">Activity Summary on PartiGo</h3>
@@ -159,6 +169,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </main>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>

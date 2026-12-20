@@ -1,4 +1,5 @@
 <?php
+// Page title and anti-cache headers so browser does not serve stale pages
 $pageTitle = "PartiGo — Post a Job or Micro-Task";
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Cache-Control: post-check=0, pre-check=0", false);
@@ -10,16 +11,19 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Escaped dynamic page title -->
   <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
+      <!-- Main page links with i18n keys -->
       <nav class="nav-menu">
         <a href="index.php" data-i18n="nav_home">Home</a>
         <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
@@ -28,6 +32,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <a href="profile.php" data-i18n="nav_profile">Profile</a>
       </nav>
 
+      <!-- Language switcher and auth buttons (populated by app.js) -->
       <div class="nav-actions" id="nav-auth-area">
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
         <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
@@ -36,6 +41,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </header>
 
+  <!-- Page banner -->
   <section class="page-banner">
     <div class="container">
       <div class="page-kicker">EMPLOYER &amp; PEER POSTING</div>
@@ -44,14 +50,17 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </section>
 
+  <!-- Job posting form card -->
   <main class="container">
     <div class="form-page-card">
       <form id="post-job-form">
+        <!-- Job title input -->
         <div class="form-group">
           <label for="job-title">Job / Task Title</label>
           <input type="text" id="job-title" class="form-control" placeholder="e.g., Barista Helper / Parcel Pickup" required />
         </div>
 
+        <!-- Organization name and poster type -->
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-org">Company / Your Name</label>
@@ -67,6 +76,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Category and campus/town location -->
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-category">Category</label>
@@ -89,6 +99,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Pay rate and unit -->
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-rate">Pay Rate (RM)</label>
@@ -105,6 +116,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Slots needed and closing date -->
         <div class="form-grid-2">
           <div class="form-group">
             <label for="job-slots">Number of People Needed (Slots)</label>
@@ -119,6 +131,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Optional operating / shift time -->
         <div class="form-group">
           <label>Operating / Shift Time <span style="font-weight: 400; color: var(--text-muted);">(Optional — leave blank if flexible)</span></label>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -133,11 +146,13 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
           </div>
         </div>
 
+        <!-- Job description -->
         <div class="form-group">
           <label for="job-desc">Job Description &amp; Requirements</label>
           <textarea id="job-desc" class="form-control" rows="4" placeholder="Describe the shift timing, duties, and any simple requirements..." required></textarea>
         </div>
 
+        <!-- Form actions -->
         <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
           <a href="jobs.php" class="btn btn-outline">Cancel</a>
           <button type="submit" class="btn btn-primary">+ Publish Job Listing</button>
@@ -146,6 +161,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </main>
 
+  <!-- Shared footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -159,6 +175,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
     </div>
   </footer>
 
+  <!-- Toast notification and main JS -->
   <div class="toast" id="toast"></div>
   <script src="js/app.js"></script>
 </body>
