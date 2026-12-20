@@ -536,6 +536,56 @@ function formatRemainingTime(dateStr) {
   return `${Math.max(minutes, 1)} ${minLabel} left`;
 }
 
+/* Auth Guard Helpers (Prevents Back-button access after Logout) */
+function isAuthRequiredPage() {
+  const path = window.location.pathname.toLowerCase();
+  return (
+    path.endsWith("/admin.php") ||
+    path.endsWith("admin.php") ||
+    path.endsWith("/profile.php") ||
+    path.endsWith("profile.php") ||
+    path.endsWith("/applications.php") ||
+    path.endsWith("applications.php") ||
+    path.endsWith("/post-job.php") ||
+    path.endsWith("post-job.php")
+  );
+}
+
+function enforceAuthGuard() { 
+  const user = getCurrentUser();
+  const path = window.location.pathname.toLowerCase();
+  const isAdminPage = path.endsWith("/admin.php") || path.endsWith("admin.php");
+  const isProfilePage = path.endsWith("/profile.php") || path.endsWith("profile.php");
+  const isAppsPage = path.endsWith("/applications.php") || path.endsWith("applications.php");
+  const isPostPage = path.endsWith("/post-job.php") || path.endsWith("post-job.php");
+
+  if (isAdminPage && (!user || user.role !== "admin")) {
+  window.location.replace("login.php");
+  return;
+}
+
+if (isProfilePage && !user) {
+  window.location.replace("login.php");
+  return;
+}
+
+if (!user && (isAppsPage || isPostPage)) {
+  window.location.replace("login.php");
+  return;
+}
+}
+
+function refreshAuthStateUI() {
+  initNavbarAuth();
+  initLanguage();
+  enforceAuthGuard();
+  renderFeaturedJobs();
+  renderJobsBoard();
+  renderApplicationsPage();
+  renderAdminPage();
+  initProfilePage();
+}
+
 /* Language Switcher */
 function applyLanguage(lang) {
   localStorage.setItem("partigo_lang", lang);
@@ -553,17 +603,17 @@ function initLanguage() {
   applyLanguage(currentLang);
   const btn = document.getElementById("lang-toggle");
   if (btn) {
-    btn.addEventListener("click", () => {
+    btn.onclick = () => {
       const next = (localStorage.getItem("partigo_lang") || "en") === "en" ? "bm" : "en";
       applyLanguage(next);
       showToast(next === "bm" ? "Bahasa ditukar ke Bahasa Melayu" : "Language switched to English");
-    });
+    };
   }
 }
 
 /* Auth State & Role Navigation */
 function initNavbarAuth() {
-  const user = getCurrentUser(); 
+  const user = getCurrentUser();
   const navArea = document.getElementById("nav-auth-area");
   const navMenu = document.querySelector(".nav-menu");
   const isAdmin = Boolean(user && user.role === "admin");
@@ -602,20 +652,29 @@ function initNavbarAuth() {
     }
   });
 
-  if (user && navArea) {
-    navArea.innerHTML = `
-      <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-      <a href="profile.php" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 700;" title="Open Profile">
-        ${renderAvatarHtml(user, 34, "0.92rem")}
-        <span>${escapeHtml(user.name.split(" ")[0])}</span>
-      </a>
-      <button type="button" class="btn btn-outline" id="logout-btn">Log Out</button>
-    `;
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      localStorage.removeItem("partigo_user"); 
-      showToast("Logged out successfully");
-      setTimeout(() => (window.location.href = "index.php"), 700);
-    });
+  if (navArea) {
+    if (user) {
+      navArea.innerHTML = `
+        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
+        <a href="profile.php" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 700;" title="Open Profile">
+          ${renderAvatarHtml(user, 34, "0.92rem")}
+          <span>${escapeHtml(user.name.split(" ")[0])}</span>
+        </a>
+        <button type="button" class="btn btn-outline" id="logout-btn">Log Out</button>
+      `;
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("partigo_user");
+        showToast("Logged out successfully");
+        const target = isAuthRequiredPage() ? "login.php" : "index.php";
+        setTimeout(() => window.location.replace(target), 350);
+      });
+    } else {
+      navArea.innerHTML = `
+        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
+        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
+        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
+      `;
+    }
   }
 }
 
@@ -1636,7 +1695,7 @@ function renderApplicationsPage() {
 
   const user = getCurrentUser();
   if (user && user.role === "admin") {
-    window.location.href = "admin.php";
+    window.location.replace("admin.php");
     return;
   }
 
@@ -2230,7 +2289,7 @@ function initPostJobForm() {
   const user = getCurrentUser();
   if (user && user.role === "admin") {
     showToast("Admin accounts cannot post tasks. Redirecting to Admin Console...");
-    setTimeout(() => (window.location.href = "admin.php"), 700);
+    setTimeout(() => window.location.replace("admin.php"), 700);
     return;
   }
 
@@ -2254,13 +2313,13 @@ function initPostJobForm() {
     const currentUser = getCurrentUser();
     if (!currentUser) {
       showToast("Please log in or register an account before posting a job!");
-      setTimeout(() => (window.location.href = "login.php"), 1100);
+      setTimeout(() => window.location.replace("login.php"), 1100);
       return;
     }
 
     if (currentUser.role === "admin") {
       showToast("Admin accounts are restricted to the Admin Console.");
-      window.location.href = "admin.php";
+      window.location.replace("admin.php");
       return;
     }
 
@@ -2336,7 +2395,7 @@ function initAuthForms() {
 
       showToast("Account created! Please log in with your new account.");
       setTimeout(() => {
-        window.location.href = "login.php";
+        window.location.replace("login.php");
       }, 1000);
     });
   }
@@ -2370,13 +2429,13 @@ function initAuthForms() {
       showToast(`Welcome back, ${matchedUser.name}!`);
       setTimeout(() => {
         if (matchedUser.role === "admin") {
-          window.location.href = "admin.php";
+          window.location.replace("admin.php");
         } else if (matchedUser.role === "employer") {
-          window.location.href = "post-job.php";
+          window.location.replace("post-job.php");
         } else {
-          window.location.href = "jobs.php";
+          window.location.replace("jobs.php");
         }
-      }, 900);
+      }, 500);
     });
   }
 
@@ -2389,6 +2448,7 @@ function initAuthForms() {
 document.addEventListener("DOMContentLoaded", () => {
   initNavbarAuth();
   initLanguage();
+  enforceAuthGuard();
   initModalEvents();
   renderFeaturedJobs();
   initJobsPageControls();
@@ -2398,4 +2458,18 @@ document.addEventListener("DOMContentLoaded", () => {
   initProfilePage();
   initPostJobForm();
   initAuthForms();
+});
+
+// Catch Back / Forward navigation (including BFCache)
+window.addEventListener("pageshow", event => {
+  refreshAuthStateUI();
+  if (event.persisted) {
+    const user = getCurrentUser();
+    const path = window.location.pathname.toLowerCase();
+    if (path.endsWith("admin.php") && (!user || user.role !== "admin")) {
+      window.location.replace("login.php");
+    } else if (!user && isAuthRequiredPage()) {
+      window.location.replace("login.php");
+    }
+  }
 });
