@@ -11,7 +11,6 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Escaped dynamic page title -->
   <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -23,20 +22,18 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
-      <!-- Main page links with i18n keys -->
       <nav class="nav-menu">
-        <a href="index.php" data-i18n="nav_home">Home</a>
-        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.php" class="active" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.php" data-i18n="nav_profile">Profile</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php" class="active">Post a Task</a>
+        <a href="profile.php">Profile</a>
       </nav>
 
-      <!-- Language switcher and auth buttons (populated by app.js) -->
       <div class="nav-actions" id="nav-auth-area">
-        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark Mode</button>
+        <a href="login.php" class="btn btn-outline">Log In</a>
+        <a href="register.php" class="btn btn-primary">Register</a>
       </div>
     </div>
   </header>

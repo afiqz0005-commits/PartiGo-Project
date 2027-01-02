@@ -23,7 +23,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <a href="index.php" class="logo">
           <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
         </a>
-        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark Mode</button>
       </div>
 
       <div class="auth-hero">
