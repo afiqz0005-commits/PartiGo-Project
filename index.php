@@ -24,18 +24,18 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
 
-      <nav class="nav-menu"> 
-        <a href="index.php" class="<?= $activeNav === 'home' ? 'active' : '' ?>" data-i18n="nav_home">Home</a>
-        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.php" data-i18n="nav_profile">Profile</a>
+      <nav class="nav-menu">
+        <a href="index.php" class="<?= $activeNav === 'home' ? 'active' : '' ?>">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php">Post a Task</a>
+        <a href="profile.php">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
-        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark Mode</button>
+        <a href="login.php" class="btn btn-outline">Log In</a>
+        <a href="register.php" class="btn btn-primary">Register</a>
       </div>
     </div>
   </header>
@@ -44,17 +44,17 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill-badge" data-i18n="hero_badge">Made for the Durian Tunggal community</span>
-        <h1 data-i18n="hero_title">Find Work, Earn More, Anytime in Durian Tunggal</h1>
-        <p data-i18n="hero_desc">
+        <span class="pill-badge">Made for the Durian Tunggal community</span>
+        <h1>Find Work, Earn More, Anytime in Durian Tunggal</h1>
+        <p>
           A little time. A new opportunity. Find flexible gigs as a student, or connect
           your local business with dependable campus talent.
         </p>
         <div class="hero-buttons">
-          <a href="jobs.php" class="btn btn-primary" data-i18n="hero_cta_find">&rarr; Find Gigs</a>
-          <a href="post-job.php" class="btn btn-outline" data-i18n="hero_cta_post">+ Post a Job</a>
+          <a href="jobs.php" class="btn btn-primary">&rarr; Find Gigs</a>
+          <a href="post-job.php" class="btn btn-outline">+ Post a Job</a>
         </div>
-        <div class="hero-note" data-i18n="hero_note">Local opportunities. Verified people. Real connections.</div>
+        <div class="hero-note">Local opportunities. Verified people. Real connections.</div>
       </div>
 
       <div class="hero-visual">

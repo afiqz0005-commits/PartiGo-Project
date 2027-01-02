@@ -23,17 +23,17 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </a>
 
       <nav class="nav-menu">
-        <a href="index.php" data-i18n="nav_home">Home</a>
-        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.php" class="active" data-i18n="nav_profile">Profile</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php">Post a Task</a>
+        <a href="profile.php" class="active">Profile</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
-        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark Mode</button>
+        <a href="login.php" class="btn btn-outline">Log In</a>
+        <a href="register.php" class="btn btn-primary">Register</a>
       </div>
     </div>
   </header>
@@ -61,7 +61,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;" class="profile-grid-layout">
         <!-- Sidebar: avatar preview and photo controls -->
         <aside class="filter-card" style="text-align: center;">
-          <div id="profile-avatar-preview" style="width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: #ffffff; overflow: hidden; border: 3px solid #bfdbfe; box-shadow: 0 8px 20px rgba(10, 31, 68, 0.12);">
+          <div id="profile-avatar-preview" style="width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: #ffffff; overflow: hidden; border: 3px solid #86efac; box-shadow: 0 8px 20px rgba(6, 40, 30, 0.12);">
             A
           </div>
 
@@ -134,11 +134,11 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px;" class="profile-stats-grid">
-              <div style="background: var(--blue-tint); border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; text-align: center;">
+              <div style="background: var(--blue-tint); border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; text-align: center;">
                 <div id="sum-created-count" style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">0</div>
                 <div style="font-size: 0.78rem; font-weight: 600; color: var(--navy);">Gigs Created</div>
               </div>
-              <div id="sum-applied-box" style="background: var(--blue-tint); border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; text-align: center;">
+              <div id="sum-applied-box" style="background: var(--blue-tint); border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; text-align: center;">
                 <div id="sum-applied-count" style="font-size: 1.5rem; font-weight: 800; color: var(--navy);">0</div>
                 <div style="font-size: 0.78rem; font-weight: 600; color: var(--navy);">Jobs Applied</div>
               </div>

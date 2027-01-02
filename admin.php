@@ -23,18 +23,18 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </a>
 
       <nav class="nav-menu">
-        <a href="index.php" data-i18n="nav_home">Home</a>
-        <a href="jobs.php" data-i18n="nav_jobs">Find Jobs</a>
-        <a href="applications.php" data-i18n="nav_apps">My Applications</a>
-        <a href="post-job.php" data-i18n="nav_post">Post a Task</a>
-        <a href="profile.php" data-i18n="nav_profile">Profile</a>
-        <a href="admin.php" class="active" data-i18n="nav_admin">Admin</a>
+        <a href="index.php">Home</a>
+        <a href="jobs.php">Find Jobs</a>
+        <a href="applications.php">My Applications</a>
+        <a href="post-job.php">Post a Task</a>
+        <a href="profile.php">Profile</a>
+        <a href="admin.php" class="active">Admin</a>
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
-        <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
-        <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
-        <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
+        <button type="button" class="theme-btn" id="theme-toggle">Dark Mode</button>
+        <a href="login.php" class="btn btn-outline">Log In</a>
+        <a href="register.php" class="btn btn-primary">Register</a>
       </div>
     </div>
   </header>
