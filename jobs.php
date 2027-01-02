@@ -31,6 +31,7 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
       </nav>
 
       <div class="nav-actions" id="nav-auth-area">
+        <!-- Toggle button to switch page language between Bahasa Melayu and English -->
         <button type="button" class="lang-btn" id="lang-toggle">BM | EN</button>
         <a href="login.php" class="btn btn-outline" data-i18n="btn_login">Log In</a>
         <a href="register.php" class="btn btn-primary" data-i18n="btn_register">Register</a>
