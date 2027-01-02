@@ -1,6 +1,6 @@
 <?php
 
-require_once "config.php";
+require_once __DIR__ . '/config.php';
 
 mysqli_report(MYSQLI_REPORT_OFF);
 

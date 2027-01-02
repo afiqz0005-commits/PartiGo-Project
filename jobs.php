@@ -8,19 +8,16 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= htmlspecialchars($pageTitle) ?></title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body>
   <!-- Shared top navigation bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <!-- Brand logo linking back to the home page -->
       <a href="index.php" class="logo">
         <img src="images/logo.png" alt="PartiGo Logo" class="logo-img" />
       </a>
@@ -74,16 +71,11 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
         <div class="filter-group">
           <label class="group-title">Category</label>
           <div class="check-list" id="filter-categories">
-            <label class="check-item"><input type="checkbox" value="Campus Errands" checked /><span>Campus
-                Errands</span></label>
-            <label class="check-item"><input type="checkbox" value="Food Delivery" checked /><span>Food
-                Delivery</span></label>
-            <label class="check-item"><input type="checkbox" value="F&B Part-Time" checked /><span>F&amp;B
-                Part-Time</span></label>
-            <label class="check-item"><input type="checkbox" value="Event Helper" checked /><span>Event
-                Helper</span></label>
-            <label class="check-item"><input type="checkbox" value="Retail Assistant" checked /><span>Retail
-                Assistant</span></label>
+            <label class="check-item"><input type="checkbox" value="Campus Errands" checked /><span>Campus Errands</span></label>
+            <label class="check-item"><input type="checkbox" value="Food Delivery" checked /><span>Food Delivery</span></label>
+            <label class="check-item"><input type="checkbox" value="F&B Part-Time" checked /><span>F&amp;B Part-Time</span></label>
+            <label class="check-item"><input type="checkbox" value="Event Helper" checked /><span>Event Helper</span></label>
+            <label class="check-item"><input type="checkbox" value="Retail Assistant" checked /><span>Retail Assistant</span></label>
           </div>
         </div>
 
@@ -175,5 +167,4 @@ header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
   <div class="toast" id="toast"></div>
   <script src="js/app.js"></script>
 </body>
-
 </html>
